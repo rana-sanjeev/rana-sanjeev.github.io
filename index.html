@@ -288,6 +288,7 @@ footer .f-links a:hover{color:var(--accent)}
       <p class="sub">Business Intelligence student at Clermont School of Business. I combine a Business Analyst internship with 8+ years in sales, business development and operations, and I work in Excel, Power BI, Tableau and SQL.</p>
       <div class="actions">
         <a class="btn gold" href="#contact">Work with me</a>
+        <a class="btn cv-btn" href="Sanjeev_Rana_CV_EN.pdf" download="Sanjeev_Rana_CV_EN.pdf">↓ Download CV</a>
         <a class="btn" href="#experience">View experience</a>
         <a class="btn" href="https://www.linkedin.com/in/rana-sanjeev" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
@@ -519,6 +520,7 @@ footer .f-links a:hover{color:var(--accent)}
       <p>I'm looking for a Business / Data Analyst internship from January 2027, anywhere in Europe. I'd be glad to hear from you.</p>
       <div class="actions">
         <a class="btn gold" href="mailto:sanjeev.rana@student.clermont-sb.fr">✉ sanjeev.rana@student.clermont-sb.fr</a>
+        <a class="btn cv-btn" href="Sanjeev_Rana_CV_EN.pdf" download="Sanjeev_Rana_CV_EN.pdf">↓ Download CV</a>
         <a class="btn" href="https://www.linkedin.com/in/rana-sanjeev" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
@@ -581,6 +583,7 @@ footer .f-links a:hover{color:var(--accent)}
     "Business Intelligence student at Clermont School of Business. I combine a Business Analyst internship with 8+ years in sales, business development and operations, and I work in Excel, Power BI, Tableau and SQL.":
       "Étudiant en Business Intelligence à Clermont School of Business. J'associe un stage de Business Analyst à plus de 8 ans d'expérience en vente, développement commercial et opérations, et je travaille sur Excel, Power BI, Tableau et SQL.",
     "Work with me": "Travaillons ensemble",
+    "↓ Download CV": "↓ Télécharger le CV",
     "View experience": "Voir mon parcours",
     "<i></i>Open to Business / Data Analyst internships from Jan 2027 · Clermont-Ferrand · Willing to relocate across Europe":
       "<i></i>Disponible pour un stage de Business / Data Analyst dès janvier 2027 · Clermont-Ferrand · Mobile dans toute l'Europe",
@@ -694,7 +697,7 @@ footer .f-links a:hover{color:var(--accent)}
   var I18N_SEL = 'nav .links a, .intro-card > p, #enter, .lede, .sub, .hero .actions a, .status, .float, ' +
     '.sec-head .label, .sec-head h2, .sec-head p, .stat span, .cap h3, .cap p, .job h3, .where, .job li, ' +
     '.proj .num, .proj h3, .proj p, .tag, .skill-block h3, .chip, .lang-row > span, .edu h3, .edu p, .cert b, ' +
-    '.contact .label, .contact h2, .contact p, .f-links a';
+    '.contact .label, .contact h2, .contact p, .f-links a, .contact .cv-btn';
   function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
   var i18nEls = Array.prototype.slice.call(document.querySelectorAll(I18N_SEL));
   var enHTML = i18nEls.map(function(el){ return el.innerHTML; });
@@ -705,6 +708,8 @@ footer .f-links a:hover{color:var(--accent)}
       el.innerHTML = (l === 'fr' && fr) ? fr : enHTML[i];
     });
     root.lang = l;
+    var cvFile = l === 'fr' ? 'Sanjeev_Rana_CV_FR.pdf' : 'Sanjeev_Rana_CV_EN.pdf';
+    document.querySelectorAll('.cv-btn').forEach(function(a){ a.setAttribute('href', cvFile); a.setAttribute('download', cvFile); });
     langBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false'); });
     if (remember) store('sr-lang', l);
   }
